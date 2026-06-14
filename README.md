@@ -4,6 +4,8 @@
 
 Turn U.S. addresses into latitude/longitude coordinates using the free [Census Bureau Geocoder](https://geocoding.geo.census.gov/geocoder/). Strongly-typed, totally node-native.
 
+[Read the docs](https://matt-the-thew.github.io/lance-ts/)
+
 ---
 
 ## Use Case:
