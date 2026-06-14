@@ -1,6 +1,6 @@
 {
   "name": "lance-ts",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Lat/Long from National Census Endpoint. An opinionated, blazingingly fast geocoding library.",
   "type": "module",
   "module": "./dist/index.mjs",
