@@ -1,64 +1,36 @@
 # Lance-TS
 
-**Opinionated TypeScript client for the U.S. Census Geocoder API.**
-
 Turn U.S. addresses into latitude/longitude coordinates using the free [Census Bureau Geocoder](https://geocoding.geo.census.gov/geocoder/). Strongly-typed, totally node-native.
 
 [Read the docs](https://matt-the-thew.github.io/lance-ts/)
 
+## An Opinionated TypeScript client for the U.S. Census Geocoder API
+
+Are you tired of expensive geocoding costs? Me too. I wrote this tool for 
+Roastly, when I was faced with the significant budget issue of geocoding
+large numbers of street addresses to coordinates with traditional 
+vendors. 
+
+## What the heck is a TIGER/Line Geodatabase, Anyway?
+
+Great question. I didn't know about this until I poked around with government
+data for a while.
+
+TIGER/Line Geodatabases are "spatial extracts from the Census Bureau's Master
+Address File/Topologically Integrated Georaphic Encoding and Referencing
+(MAF/TIGER) System for use with geographic information systems (GIS)" see 
+the [source](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-geodatabase-file.html).
+
+These geodatabases are **not rooftop accurate**, so if you're doing some 
+Jason Bourne-esque programming you might have to drop some green on the more 
+traditional vendors formerly mentioned. However, access to them **is 
+completely free**. This tradeoff is why I opted for them.
+
 ---
 
-## Use Case:
-
-If you're working with U.S. address data, the Census Geocoder is an extremely viable, completely free API. Backed by the official MAF/TIGER address database, and covering virtually every U.S. address, it has no posted rate limits and no API key. 
-
-### The Issue:
-
-The raw Census Geocoder API response is verbose and awkward to work with.
-Below is the simplest possible response; a single one-line address match:
-```json
-{"result": {
-     "input": {
-          "address": {"address": "4600 Silver Hill Rd, Washington, DC 20233"},
-          "benchmark": {
-               "isDefault": true,
-               "benchmarkDescription": "Public Address Ranges - Current Benchmark",
-               "id": "4",
-               "benchmarkName": "Public_AR_Current"
-          }
-     },
-     "addressMatches": [{
-          "tigerLine": {
-               "side": "L",
-               "tigerLineId": "76355984"
-          },
-          "coordinates": {
-               "x": -76.92748724230096,
-               "y": 38.84601622386617
-          },
-          "addressComponents": {
-               "zip": "20233",
-               "streetName": "SILVER HILL",
-               "preType": "",
-               "city": "WASHINGTON",
-               "preDirection": "",
-               "suffixDirection": "",
-               "fromAddress": "4600",
-               "state": "DC",
-               "suffixType": "RD",
-               "toAddress": "4700",
-               "suffixQualifier": "",
-               "preQualifier": ""
-          },
-          "matchedAddress": "4600 SILVER HILL RD, WASHINGTON, DC, 20233"
-     }]
-}}
-```
-For applications that require lightweight & simple coordinate responses, `lance-ts` provides a clean, strongly-typed interface so you can go from address → coordinates in one call.
-
-- 🆓 **Free** — no API key, no account, no rate limits
-- 🏛️ **Official Data** — calls the U.S. Census Bureau Geocoder
-- 📦 **Lightweight** — no HTTP library dependencies; uses node-native `fetch`
+- **Free**! —  no API key, no account, no rate limits
+- **Official Data**! —  Enjoy the crisp, bureaucratic flavor of government data!
+- **Lightweight** —  no HTTP library dependencies; uses node-native `fetch`
 
 ---
 
@@ -82,30 +54,14 @@ Requires **Node.js 18+** (for native `fetch`).
 ## Quick Start
 
 ```ts
-import { geocodeOneLineAddress } from "lance-ts";
+import { Geocoder } from "lance-ts";
 
-const result = await geocodeOneLineAddress(
+const geocoder = new Geocoder();
+
+const result = await geocoder.get_one_line_address_result(
   "1600 Pennsylvania Avenue NW, Washington, DC 20500"
-);
-
-if (result) {
-  console.log(result.coordinates.x);  // 38.8987...
-  console.log(result.coordinates.y);  // -77.0353...
-  console.log(result.matchedAddress);  // "1600 Pennsylvania..."
-}
+); 
 ```
-
----
-
-## How It Works
-
-`lance-ts` sends your address to the Census Bureau's public REST endpoint:
-
-```
-https://geocoding.geo.census.gov/geocoder/locations/onelineaddress
-```
-
-The response is parsed and normalized, extracting the matched coordinates and canonical address from the Census Bureau's nested JSON structure, and returned as a clean, typed object.
 
 ---
 
@@ -133,15 +89,7 @@ lance-ts/
 ```
 ---
 
-## Limitations
-
-- U.S. addresses only
-- Coordinate results are **interpolated** from TIGER address ranges. Very small error margin, but not always rooftop-precise.
-- Reverse geocoding (coordinates -> address) is not yet implemented. *Coming soon!*
-
----
-
-## Resources
+## If you want to check out more TIGER/Line GeoDBs, or read about the Census Bureau
 
 - [Census Geocoder Web Interface](https://geocoding.geo.census.gov/geocoder/)
 - [Census Geocoder API Docs](https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/census-geocoder.html)
