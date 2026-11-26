@@ -3,8 +3,8 @@
     //for tsup bug 6-9-26
     "ignoreDeprecations": "6.0",
     "target": "ESNext",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "verbatimModuleSyntax": true,
     "declaration": true,
     "declarationDir": "./dist",
@@ -40,11 +40,11 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
 
-    "incremental": false,
+    "incremental": false
   },
   "include": [
     "src",
     "tests/one-line-address.test.ts",
-    "tests/batch-address.test.ts",
-  ],
+    "tests/batch-address.test.ts"
+  ]
 }
